@@ -4,6 +4,12 @@ A KDE Plasma **Breeze** look for Firefox, built with `userChrome.css`.
 The project layout follows [firefox-gnome-theme](https://github.com/rafaelmardojai/firefox-gnome-theme),
 and the look follows **Kondor Browser** and native Qt/Breeze widgets.
 
+![Breeze Light](screenshots/light.png)
+
+| Breeze Dark, tabs below the address bar | Main menu |
+| --- | --- |
+| ![Breeze Dark](screenshots/dark-tabs-below.png) | ![Menu](screenshots/menu.png) |
+
 - KWin's Breeze title bar (server-side decorations), with tabs on the Header colour
 - Selected tab: light accent fill with a 1px accent frame; close button only on the selected or hovered tab
 - Flat tool buttons with Breeze's accent hover frame
@@ -76,6 +82,13 @@ theme/
   icons/   Breeze window-button glyphs (only used with Firefox's own title bar)
 scripts/   install.sh, sync-kde-colors.sh
 ```
+
+## Dark title bar
+
+KWin draws the title bar using the system colour scheme. If Plasma uses a light
+scheme and only Firefox is dark, add a window rule: *System Settings → Window
+Management → Window Rules → Add New*, match window class `firefox`, then set
+*Titlebar color scheme* to *Force → Breeze Dark*.
 
 ## Client-side title bar
 
