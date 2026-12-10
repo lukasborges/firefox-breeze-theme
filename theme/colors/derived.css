@@ -1,0 +1,41 @@
+/* Colours computed from the scheme tokens, the way Breeze's helper does
+ * (KColorUtils::mix of background and foreground). */
+:root {
+	/* Accent: system accent (synced from KDE to GTK) unless disabled */
+	--breeze-accent: var(--breeze-selection-bg);
+	--breeze-accent-fg: var(--breeze-selection-fg);
+
+	--breeze-frame: color-mix(in srgb, var(--breeze-window-fg) 20%, var(--breeze-window-bg));
+	--breeze-separator: color-mix(in srgb, var(--breeze-window-fg) 17%, var(--breeze-window-bg));
+	--breeze-field-frame: color-mix(in srgb, var(--breeze-view-fg) 22%, var(--breeze-view-bg));
+
+	/* Flat button / item states: accent outline over a light accent fill */
+	--breeze-hover-bg: color-mix(in srgb, var(--breeze-hover) 14%, transparent);
+	--breeze-hover-border: color-mix(in srgb, var(--breeze-hover) 65%, transparent);
+	--breeze-pressed-bg: color-mix(in srgb, var(--breeze-hover) 30%, transparent);
+	--breeze-pressed-border: var(--breeze-hover);
+	--breeze-checked-bg: color-mix(in srgb, var(--breeze-window-fg) 14%, transparent);
+
+	/* Tabs (Kondor/QTabBar look) */
+	--breeze-tab-selected-bg: color-mix(in srgb, var(--breeze-accent) 22%, var(--breeze-view-bg));
+	--breeze-tab-selected-border: var(--breeze-accent);
+	--breeze-tab-hover-bg: color-mix(in srgb, var(--breeze-accent) 10%, var(--breeze-header-bg));
+
+	--breeze-shadow: 0 2px 8px rgba(0, 0, 0, .22), 0 0 0 1px color-mix(in srgb, var(--breeze-window-fg) 16%, transparent);
+}
+
+/* Dark schemes: View is near-black, so tint the Window colour instead */
+@media (prefers-color-scheme: dark) {
+	:root {
+		--breeze-tab-selected-bg: color-mix(in srgb, var(--breeze-accent) 20%, var(--breeze-window-bg));
+	}
+}
+
+@media -moz-pref("breezeTheme.systemAccent") {
+	:root {
+		--breeze-accent: AccentColor;
+		--breeze-accent-fg: AccentColorText;
+		--breeze-focus: AccentColor;
+		--breeze-hover: AccentColor;
+	}
+}

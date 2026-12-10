@@ -1,0 +1,15 @@
+/* OPTIONAL (breezeTheme.tabIndicatorLine): Kate/Dolphin style —
+ * no frame, a 3px accent line (TabBar_ActiveEffectSize) under the
+ * selected tab. */
+.tab-background[selected] {
+	outline-color: transparent !important;
+	background:
+		linear-gradient(var(--breeze-accent), var(--breeze-accent)) bottom / 100% 3px no-repeat,
+		var(--breeze-view-bg) !important;
+	border-radius: var(--breeze-radius-small) var(--breeze-radius-small) 0 0 !important;
+}
+.tab-background[selected]:-moz-window-inactive {
+	background:
+		linear-gradient(var(--breeze-frame), var(--breeze-frame)) bottom / 100% 3px no-repeat,
+		var(--breeze-view-bg) !important;
+}

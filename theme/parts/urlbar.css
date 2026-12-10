@@ -1,0 +1,92 @@
+/* Address & search bar — a Breeze line edit (View background, 1px frame,
+ * accent frame when focused), plus a Breeze list for results. */
+
+#urlbar,
+#searchbar {
+	--urlbar-height: var(--breeze-field-height) !important;
+	--urlbar-min-height: var(--breeze-field-height) !important;
+	font-size: 1em !important;
+}
+
+#urlbar-container,
+#search-container {
+	padding-block: 0 !important;
+	margin-inline: 4px !important;
+}
+
+/* The visible field */
+#urlbar-background,
+#searchbar {
+	background-color: var(--breeze-view-bg) !important;
+	border: 1px solid var(--breeze-field-frame) !important;
+	border-radius: var(--breeze-radius-small) !important;
+	box-shadow: none !important;
+	outline: none !important;
+	transition: border-color var(--breeze-animation-time) !important;
+}
+
+#urlbar:not([focused]):hover > #urlbar-background,
+#searchbar:not(:focus-within):hover {
+	border-color: var(--breeze-hover-border) !important;
+}
+
+#urlbar[focused] > #urlbar-background,
+#searchbar:focus-within {
+	border-color: var(--breeze-focus) !important;
+	outline: none !important;
+}
+
+/* Open dropdown: the field grows into a Breeze popup */
+#urlbar[open] > #urlbar-background {
+	background-color: var(--breeze-view-bg) !important;
+	border-color: var(--breeze-frame) !important;
+	border-radius: var(--breeze-radius) !important;
+	box-shadow: var(--breeze-shadow) !important;
+}
+
+#urlbar[breakout][breakout-extend] {
+	--urlbar-container-padding: 0 !important;
+}
+
+/* No "zoom-in" breakout animation — KDE fields don't jump */
+#urlbar[breakout][breakout-extend] {
+	animation: none !important;
+}
+
+/* Icons inside the field */
+#identity-box > box,
+#tracking-protection-icon-container,
+.urlbar-page-action,
+.urlbar-icon,
+#urlbar-zoom-button,
+#urlbar-searchmode-switcher {
+	border-radius: var(--breeze-radius-small) !important;
+}
+#urlbar-zoom-button {
+	background-color: var(--breeze-hover-bg) !important;
+}
+
+/* Results list */
+.urlbarView {
+	--urlbarview-row-padding-block: 6px;
+}
+.urlbarView-row {
+	border-radius: var(--breeze-radius-small) !important;
+
+	&[selected] {
+		background-color: var(--breeze-selection-bg) !important;
+		color: var(--breeze-selection-fg) !important;
+
+		.urlbarView-url,
+		.urlbarView-action,
+		.urlbarView-title-separator::before {
+			color: inherit !important;
+		}
+	}
+}
+.urlbarView-url {
+	color: var(--breeze-link) !important;
+}
+.search-one-offs {
+	border-top-color: var(--breeze-separator) !important;
+}

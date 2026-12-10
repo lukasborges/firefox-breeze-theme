@@ -1,0 +1,95 @@
+/* Menus and panels — Breeze QMenu: Window colour, 1px frame, soft shadow,
+ * 5px corners; the hovered item gets the flat-button highlight. */
+
+menupopup,
+panel {
+	--panel-background: var(--breeze-window-bg) !important;
+	--panel-color: var(--breeze-window-fg) !important;
+	--panel-border-color: var(--breeze-frame) !important;
+	--panel-border-radius: var(--breeze-menu-radius) !important;
+	--panel-background-color: var(--breeze-window-bg) !important;
+	--panel-text-color: var(--breeze-window-fg) !important;
+}
+
+menupopup {
+	--panel-padding: 4px 0 !important;
+}
+
+/* Menu items */
+menupopup > :is(menuitem, menu),
+menupopup > menugroup > :is(menuitem, menu) {
+	min-height: var(--breeze-menu-item-height) !important;
+	margin-inline: 4px !important;                  /* MenuItem_MarginWidth */
+	padding-inline: 6px !important;
+	border-radius: var(--breeze-radius-small) !important;
+	outline: 1px solid transparent;
+	outline-offset: -1px;
+
+	&[_moz-menuactive]:not([disabled]) {
+		background-color: var(--breeze-hover-bg) !important;
+		color: var(--breeze-window-fg) !important;
+		outline-color: var(--breeze-hover-border);
+	}
+
+	&[disabled] {
+		color: var(--breeze-window-fg-inactive) !important;
+	}
+}
+
+menupopup > menuseparator {
+	border-top-color: var(--breeze-separator) !important;
+	margin: 4px 8px !important;
+	padding: 0 !important;
+}
+
+menucaption {
+	color: var(--breeze-window-fg-inactive) !important;
+	font-weight: bold;
+}
+
+/* Panel (hamburger, extensions, downloads…) buttons */
+.subviewbutton,
+.PanelUI-subView .toolbarbutton-1,
+.panel-subview-body > .subviewbutton {
+	border-radius: var(--breeze-radius-small) !important;
+	outline: 1px solid transparent;
+	outline-offset: -1px;
+
+	&:not([disabled]):hover {
+		background-color: var(--breeze-hover-bg) !important;
+		outline-color: var(--breeze-hover-border);
+	}
+	&:not([disabled]):is(:hover:active, [open]) {
+		background-color: var(--breeze-pressed-bg) !important;
+		outline-color: var(--breeze-pressed-border);
+	}
+}
+
+toolbarseparator,
+.panel-header + toolbarseparator {
+	border-color: var(--breeze-separator) !important;
+}
+
+.panel-header {
+	min-height: 40px !important;
+}
+
+/* Panel footer buttons */
+.panel-footer button {
+	border-radius: var(--breeze-radius-small) !important;
+}
+
+/* Tooltips: Breeze tooltip colours */
+tooltip {
+	appearance: none !important;
+	background-color: var(--breeze-tooltip-bg) !important;
+	color: var(--breeze-tooltip-fg) !important;
+	border: 1px solid var(--breeze-frame) !important;
+	border-radius: var(--breeze-radius) !important;
+	padding: 4px 8px !important;
+}
+
+/* Tab hover preview card */
+#tab-preview-panel {
+	--panel-border-radius: var(--breeze-radius) !important;
+}

@@ -1,0 +1,25 @@
+/* OPTIONAL (breezeTheme.tabsBelowNavbar): Kondor's "below the address bar"
+ * tab style. The navigation toolbar merges with the KWin title bar (Header
+ * colour); the tab bar sits under it on the Window colour. */
+
+#navigator-toolbox #nav-bar        { order: 0; }
+#navigator-toolbox #PersonalToolbar { order: 1; }
+#navigator-toolbox #TabsToolbar    { order: 2; }
+
+#nav-bar,
+#PersonalToolbar {
+	background: transparent !important;
+	color: var(--breeze-header-fg) !important;
+	border-top: 0 !important;
+}
+
+#TabsToolbar {
+	background: var(--breeze-window-bg) !important;
+	color: var(--breeze-window-fg) !important;
+	border-top: 1px solid var(--breeze-separator) !important;
+	--breeze-tab-hover-bg: color-mix(in srgb, var(--breeze-accent) 10%, var(--breeze-window-bg));
+}
+
+#TabsToolbar .tab-label {
+	color: var(--breeze-window-fg) !important;
+}

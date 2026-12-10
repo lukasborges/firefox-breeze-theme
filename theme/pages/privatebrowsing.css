@@ -1,0 +1,43 @@
+/* about:privatebrowsing — Firefox paints it purple with hard-coded white
+ * text. Give it the Breeze Window colours instead, keep the mask logo as the
+ * private-mode cue, and make the search box a Breeze line edit. */
+@-moz-document url("about:privatebrowsing") {
+	html.private {
+		color-scheme: light dark !important;
+		--background-color-canvas: var(--breeze-window-bg) !important;
+		--text-color: var(--breeze-window-fg) !important;
+		--text-color-deemphasized: var(--breeze-window-fg-inactive) !important;
+		--link-color: var(--breeze-link) !important;
+		--link-color-hover: var(--breeze-link) !important;
+		--link-color-active: var(--breeze-link) !important;
+		background: var(--breeze-window-bg) !important;
+		color: var(--breeze-window-fg) !important;
+	}
+
+	/* The fox-tail sweep assumes a dark purple page */
+	html.private body::before {
+		display: none !important;
+	}
+
+	html.private :is(.nova-tagline, h1, #info-title) {
+		color: var(--breeze-window-fg) !important;
+	}
+	html.private :is(.nova-subheader, p, #info-body) {
+		color: var(--breeze-window-fg) !important;
+		opacity: .8;
+	}
+
+	content-search-handoff-ui {
+		--content-search-handoff-ui-background-color: var(--breeze-view-bg) !important;
+		--content-search-handoff-ui-color: var(--breeze-view-fg) !important;
+		--content-search-handoff-ui-fill: var(--breeze-view-fg) !important;
+		--content-search-handoff-ui-caret-color: var(--breeze-view-fg) !important;
+		--content-search-handoff-ui-border-width: 1px !important;
+		--content-search-handoff-ui-unfocused-border-color: var(--breeze-field-frame) !important;
+		--content-search-handoff-ui-fakefocus-border-color: var(--breeze-focus) !important;
+		--content-search-handoff-ui-fakefocus-box-shadow-inner: transparent !important;
+		--content-search-handoff-ui-fakefocus-box-shadow-outer: transparent !important;
+		--content-search-handoff-ui-border-radius: var(--breeze-radius-small) !important;
+	}
+
+}

@@ -1,0 +1,30 @@
+/* In-content pages (new tab, about:*) — Breeze Window/View colours */
+@-moz-document url-prefix("about:"), url-prefix("chrome://browser/content/") {
+	:root {
+		--in-content-page-background: var(--breeze-window-bg) !important;
+		--in-content-page-color: var(--breeze-window-fg) !important;
+		--in-content-box-background: var(--breeze-view-bg) !important;
+		--background-color-box: var(--breeze-view-bg) !important;
+		--background-color-canvas: var(--breeze-window-bg) !important;
+		--text-color: var(--breeze-window-fg) !important;
+		--color-accent-primary: var(--breeze-accent) !important;
+		--color-accent-primary-hover: color-mix(in srgb, var(--breeze-accent) 85%, white) !important;
+		--color-accent-primary-active: color-mix(in srgb, var(--breeze-accent) 85%, black) !important;
+		--focus-outline-color: var(--breeze-focus) !important;
+		--link-color: var(--breeze-link) !important;
+		--border-radius-small: 3px !important;
+		--border-radius-medium: 5px !important;
+		--button-border-radius: 3px !important;
+	}
+}
+
+/* New tab page background follows the Window colour */
+@-moz-document url("about:newtab"), url("about:home") {
+	body {
+		--newtab-background-color: var(--breeze-window-bg) !important;
+		--newtab-background-color-secondary: var(--breeze-view-bg) !important;
+		--newtab-text-primary-color: var(--breeze-window-fg) !important;
+		--newtab-primary-action-background: var(--breeze-accent) !important;
+		background-color: var(--breeze-window-bg) !important;
+	}
+}

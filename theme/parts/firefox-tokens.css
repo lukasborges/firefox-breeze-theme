@@ -1,0 +1,106 @@
+/* Firefox ships its colours as design tokens in cascade layers.
+ * userChrome is a user sheet, so overriding them needs !important. */
+
+:root {
+	/* Window / toolbars */
+	--toolbox-background-color: var(--breeze-header-bg) !important;
+	--toolbox-background-color-inactive: var(--breeze-header-bg-inactive) !important;
+	--toolbox-text-color: var(--breeze-header-fg) !important;
+	--toolbox-text-color-inactive: var(--breeze-header-fg) !important;
+	--lwt-accent-color: var(--breeze-header-bg) !important;
+	--lwt-text-color: var(--breeze-header-fg) !important;
+
+	--toolbar-background-color: var(--breeze-window-bg) !important;
+	--toolbar-text-color: var(--breeze-window-fg) !important;
+	--toolbarbutton-icon-fill: var(--breeze-window-fg) !important;
+	--toolbarbutton-icon-fill-attention: var(--breeze-accent) !important;
+	--toolbarbutton-border-radius: var(--breeze-radius-small) !important;
+	--toolbarbutton-background-color-hover: var(--breeze-hover-bg) !important;
+	--toolbarbutton-background-color-active: var(--breeze-pressed-bg) !important;
+	--toolbarbutton-outline-color: transparent !important;
+	--toolbarbutton-outline-color-hover: var(--breeze-hover-border) !important;
+	--toolbarbutton-outline-color-active: var(--breeze-pressed-border) !important;
+	--toolbarseparator-color: var(--breeze-separator) !important;
+	--chrome-content-separator-color: var(--breeze-separator) !important;
+	--tabs-navbar-separator-color: var(--breeze-separator) !important;
+	--tabpanel-background-color: var(--breeze-view-bg) !important;
+
+	/* Fields */
+	--toolbar-field-background-color: var(--breeze-view-bg) !important;
+	--toolbar-field-background-color-focus: var(--breeze-view-bg) !important;
+	--toolbar-field-text-color: var(--breeze-view-fg) !important;
+	--toolbar-field-text-color-focus: var(--breeze-view-fg) !important;
+	--toolbar-field-border-color: var(--breeze-field-frame) !important;
+	--toolbar-field-border-color-focus: var(--breeze-focus) !important;
+
+	/* Generic buttons (moz-button, panels, dialogs) */
+	--button-border-radius: var(--breeze-radius-small) !important;
+	--button-background-color: var(--breeze-button-bg) !important;
+	--button-background-color-hover: color-mix(in srgb, var(--breeze-hover) 14%, var(--breeze-button-bg)) !important;
+	--button-background-color-active: color-mix(in srgb, var(--breeze-hover) 30%, var(--breeze-button-bg)) !important;
+	--button-text-color: var(--breeze-button-fg) !important;
+	--button-background-color-primary: var(--breeze-accent) !important;
+	--button-background-color-primary-hover: color-mix(in srgb, var(--breeze-accent) 85%, white) !important;
+	--button-background-color-primary-active: color-mix(in srgb, var(--breeze-accent) 85%, black) !important;
+	--button-text-color-primary: var(--breeze-accent-fg) !important;
+	--button-background-color-ghost-hover: var(--breeze-hover-bg) !important;
+	--button-background-color-ghost-active: var(--breeze-pressed-bg) !important;
+
+	/* Focus, links, selection */
+	--focus-outline-color: var(--breeze-focus) !important;
+	--focus-outline-width: 1px !important;
+	--link-color: var(--breeze-link) !important;
+	--link-color-hover: var(--breeze-link) !important;
+	--link-color-active: var(--breeze-link) !important;
+	--color-accent-primary: var(--breeze-accent) !important;
+	--color-accent-primary-hover: color-mix(in srgb, var(--breeze-accent) 85%, white) !important;
+	--color-accent-primary-active: color-mix(in srgb, var(--breeze-accent) 85%, black) !important;
+	--color-accent-attention: var(--breeze-accent) !important;
+
+	/* Popups and panels */
+	--panel-background-color: var(--breeze-window-bg) !important;
+	--panel-text-color: var(--breeze-window-fg) !important;
+	--panel-border-color: var(--breeze-frame) !important;
+	--panel-border-radius: var(--breeze-menu-radius) !important;
+	--panel-separator-color: var(--breeze-separator) !important;
+	--arrowpanel-background: var(--breeze-window-bg) !important;
+	--arrowpanel-color: var(--breeze-window-fg) !important;
+	--arrowpanel-border-color: var(--breeze-frame) !important;
+	--arrowpanel-border-radius: var(--breeze-menu-radius) !important;
+	--menuitem-border-radius: var(--breeze-radius-small) !important;
+
+	/* Sidebar */
+	--sidebar-background-color: var(--breeze-window-bg) !important;
+	--sidebar-text-color: var(--breeze-window-fg) !important;
+	--sidebar-border-color: var(--breeze-separator) !important;
+
+	/* Address bar results: solid selection, like a Breeze list view */
+	--urlbarview-background-color-selected: var(--breeze-selection-bg) !important;
+	--urlbarview-text-color-selected: var(--breeze-selection-fg) !important;
+	--urlbarview-background-color-hover: var(--breeze-hover-bg) !important;
+	--urlbarview-separator-color: var(--breeze-separator) !important;
+	--urlbar-border-radius: var(--breeze-radius-small) !important;
+	--urlbar-box-background-color: transparent !important;
+	--urlbar-box-background-color-hover: var(--breeze-hover-bg) !important;
+	--urlbar-box-background-color-active: var(--breeze-pressed-bg) !important;
+	--urlbar-box-background-color-focus: transparent !important;
+
+	/* Tabs */
+	--tab-border-radius: var(--breeze-radius-small) !important;
+	--tab-min-height: var(--breeze-tab-height) !important;
+	--tab-background-color-hover: var(--breeze-tab-hover-bg) !important;
+	--tab-background-color-selected: var(--breeze-tab-selected-bg) !important;
+	--tab-border-color: transparent !important;
+	--tab-border-color-hover: var(--breeze-hover-border) !important;
+	--tab-border-color-selected: var(--breeze-tab-selected-border) !important;
+	--tab-box-shadow-selected: none !important;
+	--tab-text-color-selected: var(--breeze-header-fg) !important;
+
+	--content-area-shadow: none !important;
+}
+
+/* Text selection */
+::selection {
+	background-color: var(--breeze-selection-bg) !important;
+	color: var(--breeze-selection-fg) !important;
+}

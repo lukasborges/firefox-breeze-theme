@@ -1,0 +1,24 @@
+/* Sidebar — Window colour with a separator, like Dolphin's Places panel */
+#sidebar-main,
+#sidebar-box,
+#sidebar-header {
+	background-color: var(--breeze-window-bg) !important;
+	color: var(--breeze-window-fg) !important;
+}
+
+#sidebar-box {
+	border-inline-end: 1px solid var(--breeze-separator) !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	margin: 0 !important;
+}
+
+#sidebar-main {
+	border-inline-end: 1px solid var(--breeze-separator) !important;
+}
+
+#sidebar-splitter {
+	border: 0 !important;
+	width: 1px !important;
+	background: var(--breeze-separator) !important;
+}

@@ -1,0 +1,53 @@
+/* Flat tool buttons, Breeze style: transparent at rest, accent frame with a
+ * light accent fill on hover, stronger fill when pressed/open. */
+
+:root {
+	--toolbarbutton-outer-padding: 2px !important;
+	--toolbarbutton-inner-padding: 8px !important;
+}
+
+:is(#nav-bar, #TabsToolbar, #PersonalToolbar, #toolbar-menubar, #sidebar-main, findbar)
+	:is(.toolbarbutton-1, .titlebar-button) {
+	> :is(.toolbarbutton-icon, .toolbarbutton-badge-stack, .toolbarbutton-text) {
+		border-radius: var(--breeze-radius-small) !important;
+		outline: 1px solid transparent !important;
+		outline-offset: -1px !important;
+		transition: background-color var(--breeze-animation-time), outline-color var(--breeze-animation-time) !important;
+	}
+
+	&:not([disabled]):hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack, .toolbarbutton-text) {
+		background-color: var(--breeze-hover-bg) !important;
+		outline-color: var(--breeze-hover-border) !important;
+	}
+
+	&:not([disabled]):is([open], [checked], :hover:active) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack, .toolbarbutton-text) {
+		background-color: var(--breeze-pressed-bg) !important;
+		outline-color: var(--breeze-pressed-border) !important;
+	}
+
+	&[disabled] {
+		opacity: .4 !important;
+	}
+}
+
+/* Split buttons and combined items (zoom, edit controls) */
+.toolbaritem-combined-buttons > separator {
+	background: var(--breeze-separator) !important;
+}
+
+/* Toolbar separators */
+#nav-bar toolbarseparator,
+#PersonalToolbar toolbarseparator {
+	border-color: var(--breeze-separator) !important;
+}
+
+/* Downloads progress in accent */
+#downloads-indicator-progress-inner {
+	fill: var(--breeze-accent) !important;
+}
+
+/* Generic XUL buttons in dialogs / panels: Breeze push buttons */
+button:not(.close-icon, .subviewbutton, [type="menu-button"], .titlebar-button),
+.footer-button {
+	border-radius: var(--breeze-radius-small) !important;
+}

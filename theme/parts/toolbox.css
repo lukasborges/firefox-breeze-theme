@@ -1,0 +1,130 @@
+/* Toolbox layout, as in Kondor:
+ *   KWin title bar ─ tab bar (Header colour)
+ *   ── separator ──
+ *   navigation toolbar + bookmarks (Window colour)
+ *   ── separator ── content */
+
+#navigator-toolbox {
+	background: var(--breeze-header-bg) !important;
+	color: var(--breeze-header-fg) !important;
+	border-bottom: 1px solid var(--breeze-separator) !important;
+
+	&:-moz-window-inactive {
+		background: var(--breeze-header-bg-inactive) !important;
+	}
+}
+
+#TabsToolbar,
+#toolbar-menubar {
+	appearance: none !important;
+	background: transparent !important;
+	color: var(--breeze-header-fg) !important;
+}
+
+#nav-bar,
+#PersonalToolbar {
+	appearance: none !important;
+	background: var(--breeze-window-bg) !important;
+	color: var(--breeze-window-fg) !important;
+	box-shadow: none !important;
+}
+
+#nav-bar {
+	border-top: 1px solid var(--breeze-separator) !important;
+	padding-block: var(--breeze-toolbar-padding) !important;
+	padding-inline: var(--breeze-toolbar-padding) !important;
+	min-height: calc(var(--breeze-field-height) + 2 * var(--breeze-toolbar-padding)) !important;
+
+	/* Vertical tabs: nothing above the nav bar except the title bar */
+	@media -moz-pref("sidebar.verticalTabs") {
+		border-top: 0 !important;
+	}
+}
+
+/* Bookmarks toolbar, Kondor style: flat items with a Breeze hover frame */
+#PersonalToolbar {
+	padding: 0 var(--breeze-toolbar-padding) var(--breeze-toolbar-padding) !important;
+	--bookmarks-toolbar-overlapping-browser-height: auto;
+}
+
+#PlacesToolbarItems > .bookmark-item,
+#import-button {
+	border-radius: var(--breeze-radius-small) !important;
+	padding: 4px 6px !important;
+	margin-inline: 1px !important;
+	outline: 1px solid transparent !important;
+	outline-offset: -1px !important;
+	transition: background-color var(--breeze-animation-time), outline-color var(--breeze-animation-time);
+
+	&:not([disabled]):hover {
+		background-color: var(--breeze-hover-bg) !important;
+		outline-color: var(--breeze-hover-border) !important;
+	}
+	&:not([disabled]):is(:hover:active, [open]) {
+		background-color: var(--breeze-pressed-bg) !important;
+		outline-color: var(--breeze-pressed-border) !important;
+	}
+}
+
+/* Folder chevron like a Breeze menu button */
+#PlacesToolbarItems > .bookmark-item[container] > .toolbarbutton-text::after {
+	content: "";
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-inline-start: 5px;
+	vertical-align: middle;
+	background: url("chrome://global/skin/icons/arrow-down-12.svg") center / 8px no-repeat;
+	-moz-context-properties: fill;
+	fill: currentColor;
+	opacity: .7;
+}
+
+#PlacesToolbarItems > toolbarseparator::before {
+	border-image-source: none !important;
+	border-color: var(--breeze-separator) !important;
+}
+
+/* Content area: square, no floating card (KDE apps don't do that) */
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels,
+.browserContainer,
+.browserStack,
+browser[type="content"] {
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	outline: none !important;
+	margin: 0 !important;
+}
+
+#browser {
+	background: var(--breeze-window-bg) !important;
+}
+
+/* Notification bars (Breeze KMessageWidget look) */
+.notificationbox-stack notification-message {
+	--message-bar-background-color: color-mix(in srgb, var(--breeze-accent) 18%, var(--breeze-window-bg));
+	--message-bar-border-color: var(--breeze-accent);
+	border-radius: var(--breeze-radius) !important;
+	margin: 4px 6px !important;
+
+	&[type="warning"] {
+		--message-bar-background-color: color-mix(in srgb, var(--breeze-neutral) 18%, var(--breeze-window-bg));
+		--message-bar-border-color: var(--breeze-neutral);
+	}
+	&[type="critical"],
+	&[type="error"] {
+		--message-bar-background-color: color-mix(in srgb, var(--breeze-negative) 18%, var(--breeze-window-bg));
+		--message-bar-border-color: var(--breeze-negative);
+	}
+}
+
+/* Links in chrome */
+.text-link {
+	color: var(--breeze-link) !important;
+}
+
+/* OPTIONAL: bookmarks toolbar above the navigation toolbar */
+@media -moz-pref("breezeTheme.bookmarksAboveNavbar") {
+	#PersonalToolbar { order: -1; }
+}

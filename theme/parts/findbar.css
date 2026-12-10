@@ -1,0 +1,35 @@
+/* Find bar — a Breeze toolbar under the content */
+findbar {
+	background: var(--breeze-window-bg) !important;
+	color: var(--breeze-window-fg) !important;
+	border-top: 1px solid var(--breeze-separator) !important;
+	padding: 4px var(--breeze-toolbar-padding) !important;
+
+	.findbar-textbox {
+		background: var(--breeze-view-bg) !important;
+		color: var(--breeze-view-fg) !important;
+		border: 1px solid var(--breeze-field-frame) !important;
+		border-radius: var(--breeze-radius-small) !important;
+		outline: none !important;
+		padding: 5px 8px !important;
+
+		&:focus {
+			border-color: var(--breeze-focus) !important;
+		}
+		&[status="notfound"] {
+			background: color-mix(in srgb, var(--breeze-negative) 15%, var(--breeze-view-bg)) !important;
+			border-color: var(--breeze-negative) !important;
+		}
+	}
+
+	.findbar-find-previous,
+	.findbar-find-next,
+	.findbar-closebutton {
+		border-radius: var(--breeze-radius-small) !important;
+		&:not([disabled]):hover {
+			background-color: var(--breeze-hover-bg) !important;
+			outline: 1px solid var(--breeze-hover-border) !important;
+			outline-offset: -1px;
+		}
+	}
+}

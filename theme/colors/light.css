@@ -1,0 +1,34 @@
+/* Breeze Light — values from /usr/share/color-schemes/BreezeLight.colors.
+ * Tokens follow KDE colour groups (Window, View, Header, Button, Selection,
+ * Tooltip). Derived colours live in colors/derived.css. */
+:root {
+	--breeze-window-bg: #eff0f1;
+	--breeze-window-alt-bg: #e3e5e7;
+	--breeze-window-fg: #232629;
+	--breeze-window-fg-inactive: #707d8a;
+
+	--breeze-view-bg: #ffffff;
+	--breeze-view-alt-bg: #f7f7f7;
+	--breeze-view-fg: #232629;
+
+	--breeze-header-bg: #dee0e2;
+	--breeze-header-bg-inactive: #eff0f1;
+	--breeze-header-fg: #232629;
+
+	--breeze-button-bg: #fcfcfc;
+	--breeze-button-fg: #232629;
+
+	--breeze-tooltip-bg: #f7f7f7;
+	--breeze-tooltip-fg: #232629;
+
+	--breeze-selection-bg: #3daee9;
+	--breeze-selection-fg: #ffffff;
+	--breeze-focus: #3daee9;
+	--breeze-hover: #3daee9;
+
+	--breeze-link: #2980b9;
+	--breeze-visited: #9b59b6;
+	--breeze-negative: #da4453;
+	--breeze-neutral: #f67400;
+	--breeze-positive: #27ae60;
+}

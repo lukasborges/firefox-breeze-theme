@@ -1,0 +1,27 @@
+/* Firefox Breeze Theme
+ * A KDE Plasma (Breeze) look for Firefox, structured after
+ * firefox-gnome-theme and styled after Kondor Browser. */
+
+/* Tokens */
+@import "variables.css";
+@import "colors/light.css";
+@import "colors/dark.css";
+@import "colors/kde.css" screen and -moz-pref("breezeTheme.kdeColors");
+@import "colors/derived.css";
+
+/* Map Breeze tokens onto Firefox's own design tokens */
+@import "parts/firefox-tokens.css";
+
+/* Chrome */
+@import "parts/toolbox.css";
+@import "parts/tabsbar.css";
+@import "parts/buttons.css";
+@import "parts/urlbar.css";
+@import "parts/popups.css";
+@import "parts/findbar.css";
+@import "parts/sidebar.css";
+@import "parts/csd.css";
+
+/* Optional */
+@import "parts/tab-indicator-line.css" screen and -moz-pref("breezeTheme.tabIndicatorLine");
+@import "parts/tabs-below-navbar.css" screen and -moz-pref("breezeTheme.tabsBelowNavbar");

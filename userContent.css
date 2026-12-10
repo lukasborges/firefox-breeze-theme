@@ -1,0 +1,12 @@
+/* Firefox Breeze Theme — in-content pages entry point */
+@import "theme/variables.css";
+@import "theme/colors/light.css";
+@import "theme/colors/dark.css";
+@import "theme/colors/kde.css" screen and -moz-pref("breezeTheme.kdeColors");
+@import "theme/colors/derived.css";
+
+@import "theme/pages/common.css";
+@import "theme/pages/privatebrowsing.css";
+
+/* Your own tweaks go in customContent.css (not shipped, kept on update). */
+@import "customContent.css";

@@ -1,0 +1,34 @@
+/* Breeze Dark — values from /usr/share/color-schemes/BreezeDark.colors. */
+@media (prefers-color-scheme: dark) {
+	:root {
+		--breeze-window-bg: #202326;
+		--breeze-window-alt-bg: #292c30;
+		--breeze-window-fg: #fcfcfc;
+		--breeze-window-fg-inactive: #a1a9b1;
+
+		--breeze-view-bg: #141618;
+		--breeze-view-alt-bg: #1d1f22;
+		--breeze-view-fg: #fcfcfc;
+
+		--breeze-header-bg: #292c30;
+		--breeze-header-bg-inactive: #202326;
+		--breeze-header-fg: #fcfcfc;
+
+		--breeze-button-bg: #292c30;
+		--breeze-button-fg: #fcfcfc;
+
+		--breeze-tooltip-bg: #292c30;
+		--breeze-tooltip-fg: #fcfcfc;
+
+		--breeze-selection-bg: #3daee9;
+		--breeze-selection-fg: #fcfcfc;
+		--breeze-focus: #3daee9;
+		--breeze-hover: #3daee9;
+
+		--breeze-link: #1d99f3;
+		--breeze-visited: #9b59b6;
+		--breeze-negative: #da4453;
+		--breeze-neutral: #f67400;
+		--breeze-positive: #27ae60;
+	}
+}

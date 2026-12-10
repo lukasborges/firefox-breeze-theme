@@ -1,0 +1,18 @@
+/* Metrics taken from Breeze's kstyle/breezemetrics.h (Plasma 6). */
+:root {
+	--breeze-radius: 5px;            /* Frame_FrameRadius */
+	--breeze-radius-small: 3px;      /* tabs, small buttons */
+	--breeze-spacing: 6px;           /* Layout_DefaultSpacing */
+	--breeze-toolbar-padding: 6px;   /* ToolBar_ItemMargin */
+	--breeze-button-size: 32px;
+	--breeze-field-height: 32px;
+	--breeze-tab-height: 32px;       /* TabBar_TabMinHeight + frame */
+	--breeze-tab-width: 240px;
+	--breeze-menu-radius: 5px;
+	--breeze-menu-item-height: 30px;
+	--breeze-animation-time: 150ms;
+
+	@media (prefers-reduced-motion) {
+		--breeze-animation-time: 0ms;
+	}
+}

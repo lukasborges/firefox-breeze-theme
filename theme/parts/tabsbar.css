@@ -1,0 +1,121 @@
+/* Tab bar — QTabBar in Breeze / Kondor:
+ * flat inactive tabs on the Header colour, the selected tab gets a light
+ * accent fill with a 1px accent frame, close button on selected/hovered tab. */
+
+:root {
+	--tab-margin-block: 4px !important;
+	--tab-block-margin: 4px !important;
+	--tab-min-width: 100px !important;
+	--tab-border: 1px solid !important;
+	--tab-outline-offset: -1px !important;
+	--tab-close-button-padding: 4px !important;
+}
+
+#TabsToolbar {
+	padding-inline: var(--breeze-toolbar-padding) !important;
+
+	/* Tab-bar buttons (new tab, list all tabs…) */
+	--toolbarbutton-inner-padding: 7px;
+	.toolbarbutton-1 {
+		margin-block: 4px !important;
+	}
+}
+
+#tabbrowser-tabs[orient="horizontal"] {
+	border-inline-start: 0 !important;
+	padding-inline-start: 0 !important;
+	margin-inline-start: 0 !important;
+
+	.tabbrowser-tab {
+		padding-inline: 1px !important;
+
+		&:not([pinned])[fadein] {
+			max-width: var(--breeze-tab-width) !important;
+		}
+	}
+}
+
+/* Tab background: frame + fill */
+.tab-background {
+	border: 0 !important;
+	background-clip: padding-box !important;
+	border-radius: var(--breeze-radius-small) !important;
+	box-shadow: none !important;
+	outline: 1px solid transparent !important;
+	outline-offset: -1px !important;
+	transition: background-color var(--breeze-animation-time), outline-color var(--breeze-animation-time) !important;
+
+	.tabbrowser-tab:hover > .tab-stack > &:not([selected], [multiselected]) {
+		background-color: var(--breeze-tab-hover-bg) !important;
+		outline-color: var(--breeze-hover-border) !important;
+	}
+
+	&:is([selected]) {
+		background: var(--breeze-tab-selected-bg) !important;
+		outline-color: var(--breeze-tab-selected-border) !important;
+	}
+
+	&[multiselected]:not([selected]) {
+		background: color-mix(in srgb, var(--breeze-accent) 12%, var(--breeze-header-bg)) !important;
+		outline-color: color-mix(in srgb, var(--breeze-accent) 50%, transparent) !important;
+	}
+
+	/* Inactive window: Breeze drops the accent from the selected tab */
+	&[selected]:-moz-window-inactive {
+		background: color-mix(in srgb, var(--breeze-header-fg) 8%, var(--breeze-view-bg)) !important;
+		outline-color: var(--breeze-frame) !important;
+	}
+}
+
+.tab-content {
+	padding-inline: 8px 4px !important; /* TabBar_TabMarginWidth */
+}
+
+.tab-label {
+	color: var(--breeze-header-fg) !important;
+}
+.tabbrowser-tab:not([selected]) .tab-label {
+	opacity: .9;
+}
+
+/* Close button: only on the selected or hovered tab */
+.tabbrowser-tab:not([pinned]) .tab-close-button {
+	width: 20px !important;
+	height: 20px !important;
+	border-radius: 50% !important;
+	margin-inline-end: 0 !important;
+	opacity: .8;
+
+	&:hover {
+		opacity: 1;
+		background-color: color-mix(in srgb, var(--breeze-header-fg) 14%, transparent) !important;
+	}
+	&:hover:active {
+		background-color: color-mix(in srgb, var(--breeze-header-fg) 24%, transparent) !important;
+	}
+}
+@media not -moz-pref("breezeTheme.alwaysShowTabClose") {
+	.tabbrowser-tab:not([pinned], [selected], :hover) .tab-close-button {
+		visibility: hidden !important;
+	}
+}
+
+/* Pinned tabs: icon-sized */
+.tabbrowser-tab[pinned] .tab-content {
+	padding-inline: 8px !important;
+}
+
+/* Tab groups keep Firefox colours but a Breeze radius */
+.tab-group-label {
+	border-radius: var(--breeze-radius-small) !important;
+}
+
+/* Drag & drop indicator in accent */
+#tabbrowser-tabs {
+	--tab-dragover-outline-color: var(--breeze-accent) !important;
+}
+
+/* Vertical tabs (sidebar) — same look, full-width rows */
+#tabbrowser-tabs[orient="vertical"] .tab-background {
+	margin-inline: 2px !important;
+}

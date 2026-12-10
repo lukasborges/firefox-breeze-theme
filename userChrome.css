@@ -1,0 +1,5 @@
+/* Firefox Breeze Theme — browser chrome entry point */
+@import "theme/breeze-theme.css";
+
+/* Your own tweaks go in customChrome.css (not shipped, kept on update). */
+@import "customChrome.css";

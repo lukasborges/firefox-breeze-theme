@@ -1,0 +1,61 @@
+/* Client-side decorations (only when "Title bar" is unchecked in Customize).
+ * Default is the real KWin Breeze title bar (browser.tabs.inTitlebar = 0);
+ * this makes Firefox's own buttons look like Breeze decoration buttons:
+ * round hover fill, red fill on close. */
+
+:root[customtitlebar] {
+	.titlebar-buttonbox-container {
+		align-items: center;
+		padding-inline: 4px 2px;
+	}
+
+	.titlebar-buttonbox {
+		appearance: none !important;
+		gap: 6px;
+	}
+
+	.titlebar-button {
+		appearance: none !important;
+		width: 22px !important;
+		height: 22px !important;
+		padding: 3px !important;
+		margin: 0 !important;
+		border-radius: 50% !important;
+		background: transparent !important;
+		transition: background-color var(--breeze-animation-time);
+
+		> .toolbarbutton-icon {
+			appearance: none !important;
+			width: 16px !important;
+			height: 16px !important;
+			background: none !important;
+			-moz-context-properties: stroke;
+			stroke: var(--breeze-header-fg) !important;
+		}
+
+		&:hover {
+			background: color-mix(in srgb, var(--breeze-header-fg) 18%, transparent) !important;
+		}
+		&:hover:active {
+			background: color-mix(in srgb, var(--breeze-header-fg) 32%, transparent) !important;
+		}
+	}
+
+	.titlebar-close:hover {
+		background: var(--breeze-negative) !important;
+		> .toolbarbutton-icon { stroke: white !important; }
+	}
+	.titlebar-close:hover:active {
+		background: color-mix(in srgb, var(--breeze-negative) 80%, black) !important;
+	}
+
+	/* Breeze glyphs: chevron down / chevron up / diamond / cross */
+	.titlebar-min > .toolbarbutton-icon { list-style-image: url("../icons/window-minimize.svg") !important; }
+	.titlebar-max > .toolbarbutton-icon { list-style-image: url("../icons/window-maximize.svg") !important; }
+	.titlebar-restore > .toolbarbutton-icon { list-style-image: url("../icons/window-restore.svg") !important; }
+	.titlebar-close > .toolbarbutton-icon { list-style-image: url("../icons/window-close.svg") !important; }
+
+	&:-moz-window-inactive .titlebar-button > .toolbarbutton-icon {
+		opacity: .6;
+	}
+}
