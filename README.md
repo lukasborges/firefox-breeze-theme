@@ -10,11 +10,16 @@ and the look follows **Kondor Browser** and native Qt/Breeze widgets.
 | --- | --- |
 | ![Breeze Dark](screenshots/dark-tabs-below.png) | ![Menu](screenshots/menu.png) |
 
+Settings, styled like Plasma System Settings:
+
+![Settings](screenshots/settings.png)
+
 - KWin's Breeze title bar (server-side decorations), with tabs on the Header colour
 - Selected tab: light accent fill with a 1px accent frame; close button only on the selected or hovered tab
 - Flat tool buttons with Breeze's accent hover frame
 - Address bar as a Breeze line edit; results use solid Breeze selection
 - Breeze menus, panels, tooltips, find bar, sidebar and notification bars
+- Settings and Add-ons pages like Plasma System Settings: solid accent selection in the sidebar, flat framed cards, Breeze buttons and fields
 - Breeze Light and Breeze Dark built in, following Firefox's light/dark setting
 - Optional: **follow your current KDE colour scheme** (`kdeglobals`)
 - Metrics from Breeze's `breezemetrics.h`: 5px frames, 3px tabs and buttons, 6px spacing

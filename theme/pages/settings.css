@@ -1,0 +1,104 @@
+/* Settings and Add-ons pages, styled like Plasma System Settings:
+ * Window-coloured page, a sidebar with solid accent selection, View-coloured
+ * frames with 1px borders and no shadows, 3px/5px Breeze corners.
+ *
+ * The pages are built from web components (moz-card, moz-box-item,
+ * moz-button, moz-page-nav…). Their shadow roots redeclare the design tokens
+ * on :host, and user sheets don't reach inside shadow trees. So the tokens
+ * are also set on each component's host element: a user !important
+ * declaration there beats the component's own :host rule. */
+
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("about:addons") {
+	:root,
+	moz-badge, moz-box-button, moz-box-group, moz-box-item,
+	moz-box-link, moz-breadcrumb-group, moz-button, moz-button-group,
+	moz-card, moz-checkbox, moz-fieldset, moz-input-color,
+	moz-input-email, moz-input-folder, moz-input-number, moz-input-password,
+	moz-input-search, moz-input-tel, moz-input-text, moz-input-url,
+	moz-label, moz-message-bar, moz-page-header, moz-page-nav,
+	moz-page-nav-button, moz-promo, moz-radio, moz-radio-group,
+	moz-reorderable-list, moz-segmented-control, moz-select, moz-support-link,
+	moz-textarea, moz-toggle, moz-visual-picker, moz-visual-picker-item,
+	setting-control, setting-group, setting-pane {
+		/* Surfaces */
+		--background-color-canvas: var(--breeze-window-bg) !important;
+		--background-color-box: var(--breeze-view-bg) !important;
+		--in-content-page-background: var(--breeze-window-bg) !important;
+		--in-content-box-background: var(--breeze-view-bg) !important;
+		--text-color: var(--breeze-window-fg) !important;
+		--text-color-deemphasized: var(--breeze-window-fg-inactive) !important;
+		--icon-color: var(--breeze-window-fg) !important;
+
+		/* Lines */
+		--border-color: var(--breeze-frame) !important;
+		--border-color-deemphasized: var(--breeze-separator) !important;
+		--border-color-interactive: var(--breeze-field-frame) !important;
+		--border-color-selected: var(--breeze-accent) !important;
+
+		/* Corners: Breeze frame radius, tight controls */
+		--border-radius-small: var(--breeze-radius-small) !important;
+		--border-radius-medium: var(--breeze-radius) !important;
+		--border-radius-large: var(--breeze-radius) !important;
+
+		/* Cards and grouped boxes: flat frames */
+		--card-background-color: var(--breeze-view-bg) !important;
+		--card-border-color: var(--breeze-frame) !important;
+		--card-border-radius: var(--breeze-radius) !important;
+		--card-box-shadow: none !important;
+		--card-box-shadow-hover: none !important;
+		--box-border-color: var(--breeze-frame) !important;
+		--box-border-radius: var(--breeze-radius-small) !important;
+		--box-button-background-color-hover: var(--breeze-hover-bg) !important;
+		--box-button-background-color-active: var(--breeze-pressed-bg) !important;
+
+		/* Push buttons */
+		--button-border-radius: var(--breeze-radius-small) !important;
+		--button-background-color: var(--breeze-button-bg) !important;
+		--button-background-color-hover: color-mix(in srgb, var(--breeze-hover) 12%, var(--breeze-button-bg)) !important;
+		--button-background-color-active: color-mix(in srgb, var(--breeze-hover) 28%, var(--breeze-button-bg)) !important;
+		--button-text-color: var(--breeze-button-fg) !important;
+		--button-text-color-hover: var(--breeze-button-fg) !important;
+		--button-border-color: var(--breeze-frame) !important;
+		--button-border-color-hover: var(--breeze-hover) !important;
+		--button-border-color-active: var(--breeze-hover) !important;
+		--button-background-color-primary: var(--breeze-accent) !important;
+		--button-text-color-primary: var(--breeze-accent-fg) !important;
+		--button-border-color-primary: var(--breeze-accent) !important;
+		--button-background-color-ghost-hover: var(--breeze-hover-bg) !important;
+		--button-background-color-ghost-active: var(--breeze-pressed-bg) !important;
+		--button-background-color-menu-hover: var(--breeze-hover-bg) !important;
+
+		/* Line edits and search fields */
+		--input-border-color: var(--breeze-field-frame) !important;
+		--input-border-radius: var(--breeze-radius-small) !important;
+		--input-search-border-radius: var(--breeze-radius-small) !important;
+		--focus-outline-color: var(--breeze-focus) !important;
+		--focus-outline-width: 1px !important;
+		--focus-outline-offset: 0px !important;
+
+		/* Category sidebar: System Settings selection */
+		--page-nav-button-border-radius: var(--breeze-radius-small) !important;
+		--page-nav-button-border-radius-focused: var(--breeze-radius-small) !important;
+		--page-nav-button-padding: 7px 10px !important;
+		--page-nav-button-background-color: transparent !important;
+		--page-nav-button-background-color-hover: var(--breeze-hover-bg) !important;
+		--page-nav-button-background-color-active: var(--breeze-pressed-bg) !important;
+		--page-nav-button-background-color-selected: var(--breeze-selection-bg) !important;
+		--page-nav-button-text-color-selected: var(--breeze-selection-fg) !important;
+		--page-nav-button-indicator-width: 0 !important;
+		--page-nav-hr-background-color: var(--breeze-separator) !important;
+	}
+
+	/* Hover frame on sidebar items, like Breeze item views */
+	moz-page-nav-button:not([selected]):hover {
+		outline: 1px solid var(--breeze-hover-border);
+		outline-offset: -1px;
+		border-radius: var(--breeze-radius-small);
+	}
+
+	/* Old-style XUL widgets still on these pages */
+	menulist, select, input:not([type="checkbox"], [type="radio"], [type="range"]),
+	search-textbox, textarea {
+		border-radius: var(--breeze-radius-small) !important;
+	}
+}
