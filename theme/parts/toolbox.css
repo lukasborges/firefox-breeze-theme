@@ -101,22 +101,21 @@ browser[type="content"] {
 	background: var(--breeze-window-bg) !important;
 }
 
-/* Notification bars (Breeze KMessageWidget look) */
-.notificationbox-stack notification-message {
-	--message-bar-background-color: color-mix(in srgb, var(--breeze-accent) 18%, var(--breeze-window-bg));
-	--message-bar-border-color: var(--breeze-accent);
+/* Notification bars: Breeze KMessageWidget — tinted fill and a frame in
+ * the message colour (information → accent, warning → neutral,
+ * critical → negative, success → positive). Nova paints them transparent,
+ * so the fill is drawn on the element itself. */
+notification-message {
+	--breeze-message: var(--breeze-accent);
+	background-color: color-mix(in srgb, var(--breeze-message) 16%, var(--breeze-window-bg)) !important;
+	border: 1px solid color-mix(in srgb, var(--breeze-message) 70%, transparent) !important;
 	border-radius: var(--breeze-radius) !important;
+	--message-bar-border-radius: var(--breeze-radius) !important;
 	margin: 4px 6px !important;
 
-	&[type="warning"] {
-		--message-bar-background-color: color-mix(in srgb, var(--breeze-neutral) 18%, var(--breeze-window-bg));
-		--message-bar-border-color: var(--breeze-neutral);
-	}
-	&[type="critical"],
-	&[type="error"] {
-		--message-bar-background-color: color-mix(in srgb, var(--breeze-negative) 18%, var(--breeze-window-bg));
-		--message-bar-border-color: var(--breeze-negative);
-	}
+	&[type="warning"] { --breeze-message: var(--breeze-neutral); }
+	&:is([type="critical"], [type="error"]) { --breeze-message: var(--breeze-negative); }
+	&[type="success"] { --breeze-message: var(--breeze-positive); }
 }
 
 /* Links in chrome */

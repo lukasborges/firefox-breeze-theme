@@ -1,0 +1,70 @@
+/* PDF viewer (pdf.js) — Breeze toolbar on the Window colour and a neutral
+ * grey page background, like Okular.
+ * The viewer document keeps the PDF's own URL (file://, https://…), so it
+ * is recognised by its structure rather than by @-moz-document. */
+:root:has(#outerContainer #viewerContainer) {
+	& {
+		--main-color: var(--breeze-window-fg) !important;
+		--body-bg-color: color-mix(in srgb, var(--breeze-window-fg) 18%, var(--breeze-window-bg)) !important;
+		--toolbar-bg-color: var(--breeze-window-bg) !important;
+		--toolbar-background-color: var(--breeze-window-bg) !important;
+		--toolbar-border-color: var(--breeze-separator) !important;
+		--toolbar-box-shadow: 0 1px 0 var(--breeze-separator) !important;
+		--sidebar-toolbar-bg-color: var(--breeze-window-bg) !important;
+		--sidebar-narrow-bg-color: var(--breeze-window-bg) !important;
+		--toolbar-icon-bg-color: var(--breeze-window-fg) !important;
+		--toolbar-icon-hover-bg-color: var(--breeze-window-fg) !important;
+		--toolbarbutton-icon-fill: var(--breeze-window-fg) !important;
+		--button-hover-color: var(--breeze-hover-bg) !important;
+		--toggled-btn-bg-color: var(--breeze-pressed-bg) !important;
+		--toggled-btn-color: var(--breeze-window-fg) !important;
+		--dropdown-btn-bg-color: var(--breeze-button-bg) !important;
+		--separator-color: var(--breeze-separator) !important;
+		--field-bg-color: var(--breeze-view-bg) !important;
+		--field-color: var(--breeze-view-fg) !important;
+		--field-border-color: var(--breeze-field-frame) !important;
+		--doorhanger-bg-color: var(--breeze-window-bg) !important;
+		--doorhanger-border-color: var(--breeze-frame) !important;
+		--doorhanger-hover-bg-color: var(--breeze-hover-bg) !important;
+		--doorhanger-hover-color: var(--breeze-window-fg) !important;
+		--progressBar-color: var(--breeze-accent) !important;
+		--progressBar-bg-color: var(--breeze-view-bg) !important;
+		--border-radius-small: var(--breeze-radius-small) !important;
+		--border-radius-medium: var(--breeze-radius) !important;
+		--focus-outline-color: var(--breeze-focus) !important;
+		--color-accent-primary: var(--breeze-accent) !important;
+		--link-color: var(--breeze-link) !important;
+		--link-color-hover: var(--breeze-link) !important;
+	}
+
+	/* Toolbar buttons: Breeze flat-button hover frame */
+	.toolbarButton:not([disabled]):hover,
+	.dropdownToolbarButton:hover {
+		outline: 1px solid var(--breeze-hover-border) !important;
+		outline-offset: -1px;
+		border-radius: var(--breeze-radius-small) !important;
+	}
+	.toolbarButton.toggled,
+	.toolbarButton[aria-expanded="true"] {
+		outline: 1px solid var(--breeze-pressed-border) !important;
+		outline-offset: -1px;
+		border-radius: var(--breeze-radius-small) !important;
+	}
+	.toolbarField,
+	#scaleSelectContainer,
+	#scaleSelect,
+	.dropdownToolbarButton {
+		border-radius: var(--breeze-radius-small) !important;
+	}
+	#scaleSelect {
+		background-color: var(--breeze-button-bg) !important;
+		color: var(--breeze-button-fg) !important;
+		border: 1px solid var(--breeze-frame) !important;
+	}
+	#scaleSelect:hover {
+		border-color: var(--breeze-hover) !important;
+	}
+	a, .link {
+		--link-color: var(--breeze-link) !important;
+	}
+}

@@ -1,0 +1,81 @@
+/* Tree and list views (Library, bookmarks/history sidebar, dialogs):
+ * Breeze item views — solid accent selection, no dotted focus line,
+ * hover tint. */
+
+treechildren::-moz-tree-row(hover) {
+	background-color: var(--breeze-hover-bg) !important;
+}
+treechildren::-moz-tree-row(selected) {
+	background-color: color-mix(in srgb, var(--breeze-selection-bg) 45%, transparent) !important;
+}
+treechildren::-moz-tree-cell-text(selected),
+treechildren::-moz-tree-twisty(selected) {
+	color: var(--breeze-window-fg) !important;
+	fill: var(--breeze-window-fg) !important;
+}
+treechildren::-moz-tree-row(selected, focus) {
+	background-color: var(--breeze-selection-bg) !important;
+}
+treechildren::-moz-tree-cell-text(selected, focus),
+treechildren::-moz-tree-image(selected, focus),
+treechildren::-moz-tree-twisty(selected, focus) {
+	color: var(--breeze-selection-fg) !important;
+	fill: var(--breeze-selection-fg) !important;
+}
+treechildren::-moz-tree-row(current, focus) {
+	outline: none !important;
+}
+treechildren::-moz-tree-row {
+	border-radius: 0 !important;
+}
+
+treecol,
+treecolpicker {
+	background-color: var(--breeze-window-bg) !important;
+	color: var(--breeze-window-fg) !important;
+	border-color: var(--breeze-separator) !important;
+}
+
+richlistbox > richlistitem[selected] {
+	background-color: var(--breeze-selection-bg) !important;
+	color: var(--breeze-selection-fg) !important;
+}
+
+/* Library window (Bookmarks / History / Downloads organiser), like Dolphin:
+ * places panel and toolbar on the Window colour, content list on View. */
+@-moz-document url-prefix("chrome://browser/content/places/places.xhtml") {
+	:root {
+		background-color: var(--breeze-window-bg) !important;
+		color: var(--breeze-window-fg) !important;
+	}
+	#placesToolbox, #placesToolbar {
+		appearance: none !important;
+		background-color: var(--breeze-window-bg) !important;
+		border-bottom: 1px solid var(--breeze-separator) !important;
+	}
+	#placesList {
+		background-color: var(--breeze-window-bg) !important;
+		border: 0 !important;
+	}
+	#placeContent, #downloadsListBox {
+		background-color: var(--breeze-view-bg) !important;
+		border: 0 !important;
+	}
+	#infoBox, #detailsPane {
+		background-color: var(--breeze-window-bg) !important;
+		border-top: 1px solid var(--breeze-separator) !important;
+	}
+	splitter {
+		appearance: none !important;
+		border: 0 !important;
+		min-width: 1px !important;
+		width: 1px !important;
+		background-color: var(--breeze-separator) !important;
+	}
+	input, search-textbox {
+		border-radius: var(--breeze-radius-small) !important;
+		border: 1px solid var(--breeze-field-frame) !important;
+		background-color: var(--breeze-view-bg) !important;
+		&:focus-within { border-color: var(--breeze-focus) !important; outline: none !important; }
+	}
+}

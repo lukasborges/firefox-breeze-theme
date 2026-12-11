@@ -68,6 +68,8 @@
 	--arrowpanel-border-color: var(--breeze-frame) !important;
 	--arrowpanel-border-radius: var(--breeze-menu-radius) !important;
 	--menuitem-border-radius: var(--breeze-radius-small) !important;
+	--panel-menuitem-padding-block: 4px !important; /* ~32px rows, close to Breeze's 30px */
+	--panel-menuitem-border-radius: var(--breeze-radius-small) !important;
 
 	/* Tab-modal dialogs and popups */
 	--popup-border-radius: var(--breeze-radius) !important;

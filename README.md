@@ -22,7 +22,11 @@ New tab:
 - Selected tab: light accent fill with a 1px accent frame; close button only on the selected or hovered tab
 - Flat tool buttons with Breeze's accent hover frame
 - Address bar as a Breeze line edit; results use solid Breeze selection
-- Breeze menus, panels, tooltips, find bar, sidebar and notification bars
+- Breeze menus, panels (30px rows), tooltips, find bar and sidebar
+- Notification bars as KMessageWidgets: tinted fill and frame in the message colour
+- Library window and tree views like Dolphin: solid accent selection, Window-coloured places panel
+- PDF viewer like Okular: Breeze toolbar, neutral grey background
+- Info pages (about:support, about:profiles…): Breeze table headers, 1px focus frames
 - New tab page: Breeze line-edit search, flat framed tiles and widgets, accent instead of Firefox's violet
 - Settings and Add-ons pages like Plasma System Settings: solid accent selection in the sidebar, flat framed cards, Breeze buttons and fields
 - Breeze Light and Breeze Dark built in, following Firefox's light/dark setting

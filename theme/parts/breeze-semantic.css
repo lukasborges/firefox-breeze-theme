@@ -1,0 +1,34 @@
+/* Firefox's semantic colour and input tokens mapped to Breeze, shared by
+ * the browser UI (userChrome) and internal pages (userContent).
+ * information → accent, warning → neutral, critical → negative,
+ * success → positive: the KMessageWidget palette. */
+:root {
+	--background-color-information: color-mix(in srgb, var(--breeze-accent) 16%, var(--breeze-window-bg)) !important;
+	--background-color-warning: color-mix(in srgb, var(--breeze-neutral) 16%, var(--breeze-window-bg)) !important;
+	--background-color-critical: color-mix(in srgb, var(--breeze-negative) 16%, var(--breeze-window-bg)) !important;
+	--background-color-success: color-mix(in srgb, var(--breeze-positive) 16%, var(--breeze-window-bg)) !important;
+	--icon-color-information: var(--breeze-accent) !important;
+	--icon-color-warning: var(--breeze-neutral) !important;
+	--icon-color-critical: var(--breeze-negative) !important;
+	--icon-color-success: var(--breeze-positive) !important;
+	--text-color-error: var(--breeze-negative) !important;
+
+	/* Line edits: Breeze frame radius, 1px focus frame hugging the field */
+	--input-border-radius: var(--breeze-radius-small) !important;
+	--input-search-border-radius: var(--breeze-radius-small) !important;
+	--input-border-color: var(--breeze-field-frame) !important;
+	--border-color-interactive: var(--breeze-field-frame) !important;
+}
+
+/* Search fields (sidebar, library, about: pages) */
+search-textbox,
+moz-input-search,
+input[type="search"] {
+	--input-search-border-radius: var(--breeze-radius-small) !important;
+	--input-border-radius: var(--breeze-radius-small) !important;
+	--focus-outline-offset: -1px !important;
+}
+search-textbox,
+input[type="search"] {
+	border-radius: var(--breeze-radius-small) !important;
+}

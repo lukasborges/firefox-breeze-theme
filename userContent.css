@@ -5,11 +5,13 @@
 @import "theme/colors/kde.css" screen and -moz-pref("breezeTheme.kdeColors");
 @import "theme/colors/derived.css";
 
+@import "theme/parts/breeze-semantic.css";
 @import "theme/parts/popups.css";
 @import "theme/pages/common.css";
 @import "theme/pages/privatebrowsing.css";
 @import "theme/pages/settings.css";
 @import "theme/pages/newtab.css";
+@import "theme/pages/pdf.css";
 
 /* Your own tweaks go in customContent.css (not shipped, kept on update). */
 @import "customContent.css";

@@ -15,5 +15,22 @@
 		--border-radius-small: 3px !important;
 		--border-radius-medium: 5px !important;
 		--button-border-radius: 3px !important;
+		--focus-outline-width: 1px !important;
+		--focus-outline-offset: -1px !important;
+		--table-header-background-color: var(--breeze-header-bg) !important;
+		--table-header-text-color: var(--breeze-header-fg) !important;
+		--table-row-background-color-alternate: var(--breeze-view-alt-bg) !important;
+		--border-color: var(--breeze-frame) !important;
 	}
 }
+
+/* Tables on info pages (about:support, about:profiles…): Breeze item view */
+@-moz-document url-prefix("about:") {
+	th {
+		font-weight: 600 !important;
+	}
+	table td, table th {
+		border-color: var(--breeze-separator) !important;
+	}
+}
+
