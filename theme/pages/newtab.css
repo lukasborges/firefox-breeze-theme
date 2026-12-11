@@ -59,6 +59,14 @@
 		--box-shadow-level-1: none !important;
 		--box-shadow-level-2: none !important;
 
+		/* Popups (moz-select with icons, context menus): panel-list tokens */
+		--panel-border-radius: var(--breeze-menu-radius) !important;
+		--panel-border-color: var(--breeze-frame) !important;
+		--panel-background-color: var(--breeze-window-bg) !important;
+		--panel-menuitem-border-radius: var(--breeze-radius-small) !important;
+		--panel-menuitem-margin-inline: 4px !important;
+		--panel-box-shadow: var(--breeze-shadow) !important;
+
 		/* Push buttons */
 		--button-border-radius: var(--breeze-radius-small) !important;
 		--button-background-color: var(--breeze-button-bg) !important;
@@ -76,6 +84,7 @@
 		--button-background-color-muted-active: color-mix(in srgb, var(--breeze-hover) 28%, var(--breeze-button-bg)) !important;
 		--button-text-color-muted: var(--breeze-button-fg) !important;
 		--button-border-color-muted: var(--breeze-frame) !important;
+		--button-background-color-ghost: transparent !important;
 		--button-background-color-ghost-hover: var(--breeze-hover-bg) !important;
 		--button-background-color-ghost-active: var(--breeze-pressed-bg) !important;
 	}

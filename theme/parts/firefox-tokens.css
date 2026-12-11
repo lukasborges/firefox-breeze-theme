@@ -69,6 +69,12 @@
 	--arrowpanel-border-radius: var(--breeze-menu-radius) !important;
 	--menuitem-border-radius: var(--breeze-radius-small) !important;
 
+	/* Tab-modal dialogs and popups */
+	--popup-border-radius: var(--breeze-radius) !important;
+	--dialog-border-radius: var(--breeze-radius) !important;
+	--dialog-background-color: var(--breeze-window-bg) !important;
+	--dialog-border-color: var(--breeze-frame) !important;
+
 	/* Sidebar */
 	--sidebar-background-color: var(--breeze-window-bg) !important;
 	--sidebar-text-color: var(--breeze-window-fg) !important;

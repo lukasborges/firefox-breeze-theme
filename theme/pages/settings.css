@@ -8,7 +8,8 @@
  * are also set on each component's host element: a user !important
  * declaration there beats the component's own :host rule. */
 
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("about:addons") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("about:addons"),
+	url-prefix("chrome://browser/content/preferences/"), url-prefix("chrome://mozapps/content/") {
 	:root,
 	moz-badge, moz-box-button, moz-box-group, moz-box-item,
 	moz-box-link, moz-breadcrumb-group, moz-button, moz-button-group,
@@ -51,6 +52,25 @@
 		--box-button-background-color-hover: var(--breeze-hover-bg) !important;
 		--box-button-background-color-active: var(--breeze-pressed-bg) !important;
 
+		/* Sub-dialogs (permissions, fonts, languages…) */
+		--popup-border-radius: var(--breeze-radius) !important;
+		--popup-background-color: var(--breeze-window-bg) !important;
+		--popup-border-color: var(--breeze-frame) !important;
+		--popup-box-shadow: var(--breeze-shadow) !important;
+		--dialog-border-radius: var(--breeze-radius) !important;
+		--dialog-background-color: var(--breeze-window-bg) !important;
+		--dialog-border-color: var(--breeze-frame) !important;
+		--dialog-box-shadow: 0 4px 16px rgba(0, 0, 0, .28) !important;
+		--background-color-overlay: rgba(0, 0, 0, .25) !important;
+
+		/* Popups (moz-select with icons, context menus): panel-list tokens */
+		--panel-border-radius: var(--breeze-menu-radius) !important;
+		--panel-border-color: var(--breeze-frame) !important;
+		--panel-background-color: var(--breeze-window-bg) !important;
+		--panel-menuitem-border-radius: var(--breeze-radius-small) !important;
+		--panel-menuitem-margin-inline: 4px !important;
+		--panel-box-shadow: var(--breeze-shadow) !important;
+
 		/* Push buttons */
 		--button-border-radius: var(--breeze-radius-small) !important;
 		--button-background-color: var(--breeze-button-bg) !important;
@@ -69,6 +89,7 @@
 		--button-background-color-muted-active: color-mix(in srgb, var(--breeze-hover) 28%, var(--breeze-button-bg)) !important;
 		--button-text-color-muted: var(--breeze-button-fg) !important;
 		--button-border-color-muted: var(--breeze-frame) !important;
+		--button-background-color-ghost: transparent !important;
 		--button-background-color-ghost-hover: var(--breeze-hover-bg) !important;
 		--button-background-color-ghost-active: var(--breeze-pressed-bg) !important;
 		--button-background-color-menu-hover: var(--breeze-hover-bg) !important;
@@ -107,3 +128,96 @@
 		border-radius: var(--breeze-radius-small) !important;
 	}
 }
+
+/* Dropdowns (menulist) on in-content pages. Their popups live in the page
+ * document, so userChrome's popups.css doesn't reach them: popups.css is
+ * imported in userContent.css too, and these rules undo Firefox's in-content
+ * menulist styling (large corners, flush items, filled selected row). */
+@-moz-document url-prefix("about:") {
+	menulist > menupopup {
+		--panel-border-radius: var(--breeze-menu-radius) !important;
+		--panel-background-color: var(--breeze-window-bg) !important;
+		--panel-border-color: var(--breeze-frame) !important;
+		--panel-padding: 4px 0 !important;
+		--menuitem-border-radius: var(--breeze-radius-small) !important;
+	}
+
+	menulist > menupopup :is(menu, menuitem) {
+		margin-inline: 4px !important;
+		padding-block: 4px !important;
+		padding-inline: 6px 24px !important;
+		border-radius: var(--breeze-radius-small) !important;
+		outline: 1px solid transparent !important;
+		outline-offset: -1px !important;
+
+		&[selected]:not([disabled]) {
+			background-color: color-mix(in srgb, var(--breeze-hover) 8%, transparent) !important;
+			color: var(--breeze-window-fg) !important;
+		}
+		&[_moz-menuactive]:not([disabled]) {
+			background-color: var(--breeze-hover-bg) !important;
+			color: var(--breeze-window-fg) !important;
+			outline-color: var(--breeze-hover-border) !important;
+		}
+	}
+
+	/* The closed dropdown: a Breeze combo box */
+	menulist {
+		border-radius: var(--breeze-radius-small) !important;
+	}
+}
+
+/* Sub-dialog frame: title bar like a Breeze window decoration */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings") {
+	.dialogBox {
+		overflow: hidden;
+	}
+	.dialogTitleBar {
+		background-color: var(--breeze-header-bg) !important;
+		color: var(--breeze-header-fg) !important;
+		border-block-end: 1px solid var(--breeze-separator) !important;
+		padding: 4px !important;
+	}
+	.dialogTitle {
+		font-weight: normal !important;
+	}
+	/* Round, transparent close button that turns red on hover (Breeze) */
+	.dialogClose {
+		--button-background-color: transparent !important;
+		--button-border-color: transparent !important;
+		--button-background-color-hover: var(--breeze-negative) !important;
+		--button-background-color-active: color-mix(in srgb, var(--breeze-negative) 80%, black) !important;
+		--button-border-radius: 50% !important;
+		background-color: transparent !important;
+		border-color: transparent !important;
+		border-radius: 50% !important;
+
+		&:hover {
+			background-color: var(--breeze-negative) !important;
+			color: white !important;
+			fill: white !important;
+		}
+	}
+}
+
+/* Inside the dialogs: Breeze list headers and fields */
+@-moz-document url-prefix("chrome://browser/content/preferences/") {
+	:root, body, window, dialog {
+		background-color: var(--breeze-window-bg) !important;
+		color: var(--breeze-window-fg) !important;
+	}
+	richlistbox, tree, listbox {
+		background-color: var(--breeze-view-bg) !important;
+		border: 1px solid var(--breeze-frame) !important;
+		border-radius: var(--breeze-radius-small) !important;
+	}
+	treecol, listheader, .treecol-text,
+	listheader > treecol, #permissionsBoxListHeader > * {
+		background-color: var(--breeze-window-bg) !important;
+		border-color: var(--breeze-separator) !important;
+	}
+	search-textbox, input[type="search"], input[type="text"] {
+		border-radius: var(--breeze-radius-small) !important;
+	}
+}
+
