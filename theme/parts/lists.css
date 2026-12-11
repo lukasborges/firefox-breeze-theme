@@ -51,6 +51,7 @@ richlistbox > richlistitem[selected] {
 	#placesToolbox, #placesToolbar {
 		appearance: none !important;
 		background-color: var(--breeze-window-bg) !important;
+		color: var(--breeze-window-fg) !important; /* Firefox uses a system menubar colour */
 		border-bottom: 1px solid var(--breeze-separator) !important;
 	}
 	#placesList {
