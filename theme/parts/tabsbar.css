@@ -115,7 +115,58 @@
 	--tab-dragover-outline-color: var(--breeze-accent) !important;
 }
 
-/* Vertical tabs (sidebar) — same look, full-width rows */
-#tabbrowser-tabs[orient="vertical"] .tab-background {
-	margin-inline: 2px !important;
+/* Vertical tabs (sidebar): an item view like Dolphin's Places panel.
+ * Rows sit 2px apart, inset by Breeze's 6px spacing, the same inset as the
+ * New Tab row and the pinned tiles. */
+#tabbrowser-tabs[orient="vertical"] {
+	--tab-block-margin: 1px !important;
+
+	.tabbrowser-tab {
+		padding-block: 0 !important;
+	}
+	.tab-background {
+		margin-block: 1px !important;
+		margin-inline: var(--breeze-spacing) !important;
+	}
+	/* The pinned grid already pads its tiles by 4px */
+	.tabbrowser-tab[pinned] .tab-background {
+		margin-inline: calc(var(--breeze-spacing) - 4px) !important;
+	}
+	#tabs-newtab-button {
+		margin-block: 1px !important;
+		margin-inline: var(--breeze-spacing) !important;
+	}
+	.tab-label {
+		color: var(--breeze-window-fg) !important;
+	}
+
+	/* Icons only (collapsed sidebar): centred square items */
+	&:not([expanded]) {
+		.tab-background,
+		.tabbrowser-tab[pinned] .tab-background,
+		#tabs-newtab-button {
+			margin-inline: auto !important;
+		}
+	}
+	/* Pinned tiles as tall as a tab row (Firefox's grid rows are 45px) */
+	--tab-height-with-margin-padding: calc(var(--tab-min-height) + 2px) !important;
+	#pinned-tabs-container {
+		min-height: 0 !important;
+	}
+
+	/* Pinned tiles: flat framed buttons, not grey blocks */
+	.tabbrowser-tab[pinned]:not(:hover) > .tab-stack > .tab-background:not([selected], [multiselected]) {
+		background-color: transparent !important;
+		outline-color: var(--breeze-separator) !important;
+	}
+}
+
+/* The splitter under the pinned tiles: a 1px separator line */
+#vertical-pinned-tabs-splitter {
+	appearance: none !important;
+	min-height: 1px !important;
+	height: 1px !important;
+	border: 0 !important;
+	margin: -2px var(--breeze-spacing) !important; /* the tab list adds an 8px gap */
+	background: var(--breeze-separator) !important;
 }

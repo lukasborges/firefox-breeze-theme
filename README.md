@@ -20,6 +20,7 @@ New tab:
 
 - KWin's Breeze title bar (server-side decorations), with tabs on the Header colour
 - Selected tab: light accent fill with a 1px accent frame; close button only on the selected or hovered tab
+- Vertical tabs as a list like Dolphin's Places panel: 2px apart, 6px inset, framed pinned tiles, centred icons when collapsed
 - Flat tool buttons with Breeze's accent hover frame
 - Address bar as a Breeze line edit; results use solid Breeze selection
 - Breeze menus, panels (30px rows), tooltips, find bar and sidebar
