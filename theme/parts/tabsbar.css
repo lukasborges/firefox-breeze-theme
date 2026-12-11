@@ -147,6 +147,11 @@
 		#tabs-newtab-button {
 			margin-inline: auto !important;
 		}
+		/* Undo the horizontal-tab padding so the icon sits in the middle */
+		.tab-content {
+			padding-inline: 0 !important;
+			justify-content: center !important;
+		}
 	}
 	/* Pinned tiles as tall as a tab row (Firefox's grid rows are 45px) */
 	--tab-height-with-margin-padding: calc(var(--tab-min-height) + 2px) !important;
