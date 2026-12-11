@@ -64,6 +64,11 @@
 		--button-background-color-primary: var(--breeze-accent) !important;
 		--button-text-color-primary: var(--breeze-accent-fg) !important;
 		--button-border-color-primary: var(--breeze-accent) !important;
+		--button-background-color-muted: var(--breeze-button-bg) !important;
+		--button-background-color-muted-hover: color-mix(in srgb, var(--breeze-hover) 12%, var(--breeze-button-bg)) !important;
+		--button-background-color-muted-active: color-mix(in srgb, var(--breeze-hover) 28%, var(--breeze-button-bg)) !important;
+		--button-text-color-muted: var(--breeze-button-fg) !important;
+		--button-border-color-muted: var(--breeze-frame) !important;
 		--button-background-color-ghost-hover: var(--breeze-hover-bg) !important;
 		--button-background-color-ghost-active: var(--breeze-pressed-bg) !important;
 		--button-background-color-menu-hover: var(--breeze-hover-bg) !important;

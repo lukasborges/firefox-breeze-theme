@@ -1,0 +1,101 @@
+/* New tab / Home — a calm Breeze page: Window background, View-coloured
+ * frames with 1px borders instead of shadowed cards, a Breeze line edit for
+ * search, accent instead of Firefox's violet. The page's own tokens live on
+ * :root; web components (moz-button…) redeclare theirs inside their shadow
+ * roots, so those get the tokens on their host element (see settings.css).
+ * The crossword widget is an embedded external page and keeps its colours. */
+
+@-moz-document url("about:newtab"), url("about:home") {
+	:root,
+	moz-badge, moz-box-button, moz-box-group, moz-box-item,
+	moz-button, moz-button-group, moz-card, moz-checkbox,
+	moz-input-search, moz-input-text, moz-message-bar, moz-promo,
+	moz-select, moz-toggle, moz-widget, moz-widget-header {
+		/* Surfaces and text */
+		--newtab-background-color: var(--breeze-window-bg) !important;
+		--newtab-background-color-secondary: var(--breeze-view-bg) !important;
+		--newtab-background-card: var(--breeze-view-bg) !important;
+		--newtab-weather-background-color: var(--breeze-view-bg) !important;
+		--newtab-text-primary-color: var(--breeze-window-fg) !important;
+		--newtab-text-secondary-color: var(--breeze-window-fg-inactive) !important;
+		--newtab-contextual-text-primary-color: var(--breeze-window-fg) !important;
+		--newtab-wordmark-color: var(--breeze-window-fg) !important;
+		--background-color-canvas: var(--breeze-window-bg) !important;
+		--background-color-box: var(--breeze-view-bg) !important;
+		--text-color: var(--breeze-window-fg) !important;
+		--text-color-deemphasized: var(--breeze-window-fg-inactive) !important;
+
+		/* Accent (Firefox's Nova violet → Breeze accent) */
+		--color-accent-primary: var(--breeze-accent) !important;
+		--color-accent-primary-hover: color-mix(in srgb, var(--breeze-accent) 85%, white) !important;
+		--color-accent-primary-active: color-mix(in srgb, var(--breeze-accent) 85%, black) !important;
+		--newtab-primary-action-background: var(--breeze-accent) !important;
+		--newtab-primary-action-background-pocket: var(--breeze-accent) !important;
+		--newtab-primary-action-background-dimmed: color-mix(in srgb, var(--breeze-accent) 25%, transparent) !important;
+		--newtab-primary-element-text-color: var(--breeze-accent-fg) !important;
+		--link-color: var(--breeze-link) !important;
+		--focus-outline-color: var(--breeze-focus) !important;
+		--focus-outline-width: 1px !important;
+
+		/* Hover / pressed: Breeze flat-item states */
+		--newtab-element-hover-color: color-mix(in srgb, var(--breeze-hover) 14%, var(--breeze-window-bg)) !important;
+		--newtab-element-active-color: color-mix(in srgb, var(--breeze-hover) 28%, var(--breeze-window-bg)) !important;
+		--newtab-button-static-background: var(--breeze-button-bg) !important;
+		--newtab-button-static-hover-background: color-mix(in srgb, var(--breeze-hover) 12%, var(--breeze-button-bg)) !important;
+		--newtab-button-static-active-background: color-mix(in srgb, var(--breeze-hover) 28%, var(--breeze-button-bg)) !important;
+
+		/* Corners and frames */
+		--border-radius-small: var(--breeze-radius-small) !important;
+		--border-radius-medium: var(--breeze-radius) !important;
+		--border-radius-large: var(--breeze-radius) !important;
+		--border-color: var(--breeze-frame) !important;
+		--border-color-deemphasized: var(--breeze-separator) !important;
+		--card-background-color: var(--breeze-view-bg) !important;
+		--card-border-color: var(--breeze-frame) !important;
+		--card-border-radius: var(--breeze-radius) !important;
+		--card-box-shadow: none !important;
+		--card-box-shadow-hover: none !important;
+		--newtab-section-card-box-shadow-color: transparent !important;
+		--box-shadow-level-1: none !important;
+		--box-shadow-level-2: none !important;
+
+		/* Push buttons */
+		--button-border-radius: var(--breeze-radius-small) !important;
+		--button-background-color: var(--breeze-button-bg) !important;
+		--button-background-color-hover: color-mix(in srgb, var(--breeze-hover) 12%, var(--breeze-button-bg)) !important;
+		--button-background-color-active: color-mix(in srgb, var(--breeze-hover) 28%, var(--breeze-button-bg)) !important;
+		--button-text-color: var(--breeze-button-fg) !important;
+		--button-border-color: var(--breeze-frame) !important;
+		--button-border-color-hover: var(--breeze-hover) !important;
+		--button-background-color-primary: var(--breeze-accent) !important;
+		--button-background-color-primary-hover: color-mix(in srgb, var(--breeze-accent) 85%, white) !important;
+		--button-background-color-primary-active: color-mix(in srgb, var(--breeze-accent) 85%, black) !important;
+		--button-text-color-primary: var(--breeze-accent-fg) !important;
+		--button-background-color-muted: var(--breeze-button-bg) !important;
+		--button-background-color-muted-hover: color-mix(in srgb, var(--breeze-hover) 12%, var(--breeze-button-bg)) !important;
+		--button-background-color-muted-active: color-mix(in srgb, var(--breeze-hover) 28%, var(--breeze-button-bg)) !important;
+		--button-text-color-muted: var(--breeze-button-fg) !important;
+		--button-border-color-muted: var(--breeze-frame) !important;
+		--button-background-color-ghost-hover: var(--breeze-hover-bg) !important;
+		--button-background-color-ghost-active: var(--breeze-pressed-bg) !important;
+	}
+
+	body {
+		background-color: var(--breeze-window-bg) !important;
+	}
+
+	/* Search: a Breeze line edit */
+	content-search-handoff-ui {
+		--content-search-handoff-ui-background-color: var(--breeze-view-bg) !important;
+		--content-search-handoff-ui-color: var(--breeze-view-fg) !important;
+		--content-search-handoff-ui-fill: var(--breeze-view-fg) !important;
+		--content-search-handoff-ui-caret-color: var(--breeze-view-fg) !important;
+		--content-search-handoff-ui-border-width: 1px !important;
+		--content-search-handoff-ui-border-radius: var(--breeze-radius-small) !important;
+		--content-search-handoff-ui-unfocused-border-color: var(--breeze-field-frame) !important;
+		--content-search-handoff-ui-fakefocus-border-color: var(--breeze-focus) !important;
+		--content-search-handoff-ui-fakefocus-box-shadow-inner: transparent !important;
+		--content-search-handoff-ui-fakefocus-box-shadow-outer: transparent !important;
+		box-shadow: none !important;
+	}
+}

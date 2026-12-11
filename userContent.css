@@ -8,6 +8,7 @@
 @import "theme/pages/common.css";
 @import "theme/pages/privatebrowsing.css";
 @import "theme/pages/settings.css";
+@import "theme/pages/newtab.css";
 
 /* Your own tweaks go in customContent.css (not shipped, kept on update). */
 @import "customContent.css";

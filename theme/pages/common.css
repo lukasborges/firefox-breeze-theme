@@ -17,14 +17,3 @@
 		--button-border-radius: 3px !important;
 	}
 }
-
-/* New tab page background follows the Window colour */
-@-moz-document url("about:newtab"), url("about:home") {
-	body {
-		--newtab-background-color: var(--breeze-window-bg) !important;
-		--newtab-background-color-secondary: var(--breeze-view-bg) !important;
-		--newtab-text-primary-color: var(--breeze-window-fg) !important;
-		--newtab-primary-action-background: var(--breeze-accent) !important;
-		background-color: var(--breeze-window-bg) !important;
-	}
-}
